@@ -55,13 +55,13 @@ ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyServi
 })
 
 
-ore.RegisterScopedFunc[MyService](ore.Scoped, func(ctx context.Context) MyService {
+ore.RegisterLazyFunc[MyService](ore.Scoped, func(ctx context.Context) MyService {
     return &MyServiceImpl{}
 })
 
 
 
-ore.RegisterScopedFunc[MyService](ore.Transient, func(ctx context.Context) MyService {
+ore.RegisterLazyFunc[MyService](ore.Transient, func(ctx context.Context) MyService {
     return &MyServiceImpl{}
 })
 ```
