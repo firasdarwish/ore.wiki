@@ -4,7 +4,7 @@
 
 ## What is an `Initializer`?
 
-An `Initializer` is an anonymous function with the signature `(context.Context) T`, where `T` is the type of the component to be initialized. It allows you to define how to create and return instances of a specific type.
+An `Initializer` is an anonymous function with the signature `(context.Context) (T, context.Context)`, where `T` is the type of the component to be initialized. It allows you to define how to create and return instances of a specific type.
 
 ### Example:
 
@@ -31,8 +31,8 @@ func (m *MyServiceImpl) DoSomething() {
 
 func main() {
 	// Register using an anonymous function (Initializer)
-	ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-		return &MyServiceImpl{}
+	ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+		return &MyServiceImpl{}, ctx
 	})
 
 	// Retrieve the Service
@@ -50,19 +50,19 @@ In this example, the `RegisterLazyFunc` method is used to register an anonymous 
 Lazy initialization allows the component to be created and registered only when it is requested.
 
 ```go
-ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 })
 
 
-ore.RegisterLazyFunc[MyService](ore.Scoped, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Scoped, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 })
 
 
 
-ore.RegisterLazyFunc[MyService](ore.Transient, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Transient, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 })
 ```
 
@@ -76,8 +76,8 @@ In this case, the `MyService` instance will be created once per scope _(context.
 You can use lazy initialization with a context to create components only when needed.
 
 ```go
-ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 })
 
 
@@ -93,8 +93,8 @@ myService, ctx = ore.Get[MyService](ctx)
 For scenarios where you have multiple implementations of the same interface, you can use keyed services with `Initializer`.
 
 ```go
-ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 }, "myServiceKey")
 ```
 
