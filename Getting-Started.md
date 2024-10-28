@@ -42,8 +42,8 @@ func (m *MyServiceImpl) DoSomething() {
 }
 
 // Register the Service
-ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-    return &MyServiceImpl{}
+ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+    return &MyServiceImpl{}, ctx
 })
 ```
 
@@ -86,8 +86,8 @@ func (m *MyServiceImpl) DoSomething() {
 
 func main() {
 	// Register the Service
-	ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) MyService {
-		return &MyServiceImpl{}
+	ore.RegisterLazyFunc[MyService](ore.Singleton, func(ctx context.Context) (MyService, context.Context) {
+		return &MyServiceImpl{}, ctx
 	})
 
 	// Retrieve the Service
