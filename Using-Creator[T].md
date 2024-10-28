@@ -4,7 +4,7 @@
 
 ## What is `Creator[T]`?
 
-`Creator[T]` is an interface with a single method: `New(context.Context) T`. It defines a contract for types that can create and return instances of a specific type `T`.
+`Creator[T]` is an interface with a single method: `New(context.Context) (T, context.Context)`. It defines a contract for types that can create and return instances of a specific type `T`.
 
 ### Example:
 
@@ -32,8 +32,8 @@ func (m *MyServiceImpl) DoSomething() {
 type MyServiceCreator struct{}
 
 // IMPORTANT
-func (c *MyServiceCreator) New(ctx context.Context) MyService {
-	return &MyServiceImpl{}
+func (c *MyServiceCreator) New(ctx context.Context) (MyService, context.Context) {
+	return &MyServiceImpl{}, ctx
 }
 
 func main() {
